@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* iOS: 16px+ inputs skip focus-zoom */
+@media (max-width: 639.98px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']),
+  textarea,
+  select {
+    font-size: 1rem !important;
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+    color-scheme: light;
+    overflow-x: hidden;
+  }
+  body {
+    @apply m-0 min-h-svh min-w-0 bg-stone-50 text-slate-800;
+    overflow-x: hidden;
+  }
+  #root {
+    @apply min-h-svh min-w-0;
+  }
+}
