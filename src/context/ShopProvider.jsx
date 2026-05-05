@@ -7,6 +7,7 @@ import {
   initialServices,
   initialWeeklySchedule,
 } from '../data/initialData'
+import { apiUrl } from '../lib/api'
 
 function newId(prefix) {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
@@ -28,7 +29,7 @@ export function ShopProvider({ children }) {
 
   const loadWeeklySchedule = useCallback(async () => {
     try {
-      const res = await fetch('/api/schedule')
+      const res = await fetch(apiUrl('/api/schedule'))
       if (!res.ok) return
       const data = await res.json()
       if (Array.isArray(data.rows) && data.rows.length === 7) {
@@ -41,7 +42,7 @@ export function ShopProvider({ children }) {
 
   const loadServices = useCallback(async () => {
     try {
-      const res = await fetch('/api/services')
+      const res = await fetch(apiUrl('/api/services'))
       if (!res.ok) return
       const data = await res.json()
       if (Array.isArray(data.services) && data.services.length > 0) {
@@ -54,7 +55,7 @@ export function ShopProvider({ children }) {
 
   const loadBarbers = useCallback(async () => {
     try {
-      const res = await fetch('/api/barbers')
+      const res = await fetch(apiUrl('/api/barbers'))
       if (!res.ok) return
       const data = await res.json()
       if (Array.isArray(data.barbers) && data.barbers.length > 0) {
@@ -67,7 +68,7 @@ export function ShopProvider({ children }) {
 
   const loadAppointments = useCallback(async () => {
     try {
-      const res = await fetch('/api/appointments', { credentials: 'include' })
+      const res = await fetch(apiUrl('/api/appointments'), { credentials: 'include' })
       if (!res.ok) return
       const data = await res.json()
       if (Array.isArray(data.appointments)) {
@@ -83,9 +84,9 @@ export function ShopProvider({ children }) {
     ;(async () => {
       try {
         const [svc, brb, sch] = await Promise.all([
-          fetch('/api/services'),
-          fetch('/api/barbers'),
-          fetch('/api/schedule'),
+          fetch(apiUrl('/api/services')),
+          fetch(apiUrl('/api/barbers')),
+          fetch(apiUrl('/api/schedule')),
         ])
         if (cancelled) return
         if (svc.ok) {
@@ -120,7 +121,7 @@ export function ShopProvider({ children }) {
     let cancelled = false
     ;(async () => {
       try {
-        const res = await fetch('/api/appointments', { credentials: 'include' })
+        const res = await fetch(apiUrl('/api/appointments'), { credentials: 'include' })
         if (!res.ok || cancelled) return
         const data = await res.json()
         if (!cancelled && Array.isArray(data.appointments)) {
@@ -145,7 +146,7 @@ export function ShopProvider({ children }) {
     }
     setServices((prev) => [...prev, optimistic])
     try {
-      const res = await fetch('/api/services', {
+      const res = await fetch(apiUrl('/api/services'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -195,7 +196,7 @@ export function ShopProvider({ children }) {
         ),
       )
       try {
-        const res = await fetch(`/api/services/${encodeURIComponent(id)}`, {
+        const res = await fetch(apiUrl(`/api/services/${encodeURIComponent(id)}`), {
           method: 'PATCH',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
@@ -222,7 +223,7 @@ export function ShopProvider({ children }) {
       const prevSnap = services.filter((s) => s.id !== id)
       setServices(prevSnap)
       try {
-        const res = await fetch(`/api/services/${encodeURIComponent(id)}`, {
+        const res = await fetch(apiUrl(`/api/services/${encodeURIComponent(id)}`), {
           method: 'DELETE',
           credentials: 'include',
         })
@@ -255,7 +256,7 @@ export function ShopProvider({ children }) {
         )
       }
       try {
-        const res = await fetch(`/api/appointments/${encodeURIComponent(id)}`, {
+        const res = await fetch(apiUrl(`/api/appointments/${encodeURIComponent(id)}`), {
           method: 'PATCH',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
@@ -315,7 +316,7 @@ export function ShopProvider({ children }) {
       }
       setAppointments((prev) => [...prev, optimistic])
       try {
-        const res = await fetch('/api/appointments', {
+        const res = await fetch(apiUrl('/api/appointments'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -370,7 +371,7 @@ export function ShopProvider({ children }) {
 
   const saveWeeklySchedule = useCallback(async (rows) => {
     try {
-      const res = await fetch('/api/admin/schedule', {
+      const res = await fetch(apiUrl('/api/admin/schedule'), {
         method: 'PATCH',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

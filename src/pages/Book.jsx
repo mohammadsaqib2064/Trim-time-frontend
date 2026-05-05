@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useShop } from '../context/useShop'
 import { BookingCalendar } from '../components/booking/BookingCalendar'
+import { apiUrl } from '../lib/api'
 
 function formatEuro(n) {
   return new Intl.NumberFormat('en-IE', {
@@ -85,7 +86,7 @@ export function Book() {
     if (!dateISO || !selectedBarberId) return
     let cancelled = false
     const q = new URLSearchParams({ dateISO, barberId: selectedBarberId })
-    fetch(`/api/availability?${q}`)
+    fetch(apiUrl(`/api/availability?${q}`))
       .then((r) => (r.ok ? r.json() : { bookedSlots: [] }))
       .then((data) => {
         if (cancelled || !Array.isArray(data.bookedSlots)) return

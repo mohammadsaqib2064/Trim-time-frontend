@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Pencil, Plus, UserCheck, UserX } from 'lucide-react'
 import { Modal } from '../components/Modal'
 import { useShop } from '../context/useShop'
+import { apiUrl } from '../lib/api'
 
 export function Barbers() {
   const { refreshBarbers } = useShop()
@@ -14,7 +15,7 @@ export function Barbers() {
   const [busyId, setBusyId] = useState(null)
 
   const pullBarbers = useCallback(async () => {
-    const res = await fetch('/api/admin/barbers', { credentials: 'include' })
+    const res = await fetch(apiUrl('/api/admin/barbers'), { credentials: 'include' })
     if (!res.ok) throw new Error('load')
     const data = await res.json()
     const list = Array.isArray(data.barbers) ? data.barbers : []
@@ -55,7 +56,7 @@ export function Barbers() {
   async function toggleActive(b) {
     setBusyId(b.id)
     try {
-      const res = await fetch(`/api/admin/barbers/${encodeURIComponent(b.id)}`, {
+      const res = await fetch(apiUrl(`/api/admin/barbers/${encodeURIComponent(b.id)}`), {
         method: 'PATCH',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -94,7 +95,7 @@ export function Barbers() {
 
     if (editRow) {
       const res = await fetch(
-        `/api/admin/barbers/${encodeURIComponent(editRow.id)}`,
+        apiUrl(`/api/admin/barbers/${encodeURIComponent(editRow.id)}`),
         {
           method: 'PATCH',
           credentials: 'include',
@@ -107,7 +108,7 @@ export function Barbers() {
         return
       }
     } else {
-      const res = await fetch('/api/admin/barbers', {
+      const res = await fetch(apiUrl('/api/admin/barbers'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
