@@ -8,11 +8,16 @@ import {
   MapPin,
   Menu,
   Scissors,
-  Sparkles,
   Star,
   X,
 } from 'lucide-react'
 import { useShop } from '../context/useShop'
+import {
+  barbershopAbout,
+  barbershopAboutSrcSet,
+  barbershopHeroMain,
+  barbershopHeroMainSrcSet,
+} from '../lib/brandImages'
 
 function formatEuro(n) {
   return new Intl.NumberFormat('en-IE', {
@@ -113,34 +118,59 @@ export function Landing() {
         <div className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[min(90%,48rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-blue-400/40 to-transparent" />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-medium uppercase tracking-[0.35em] text-blue-800">
-              Dublin · Ireland
-            </p>
-            <h1 className="mt-5 break-words font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl">
-              Precision cuts.
-              <span className="block text-blue-700">Relaxed luxury.</span>
-            </h1>
-            <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
-              Trim Time is a modern European-style barbershop — sharp fades,
-              sculpted beards, and VIP packages. Euro pricing, 24-hour booking
-              clarity, and a chair experience that feels considered.
-            </p>
-            <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <Link
-                to="/book"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-900 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/25 transition hover:bg-blue-800"
-              >
-                <Calendar className="h-4 w-4" strokeWidth={2} />
-                Book an appointment
-              </Link>
-              <a
-                href="#services"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-sm font-medium text-slate-800 shadow-sm transition hover:border-blue-300 hover:text-blue-900"
-              >
-                View services
-                <ArrowRight className="h-4 w-4" strokeWidth={2} />
-              </a>
+          <div className="flex flex-col gap-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 xl:gap-16">
+            <div className="mx-auto max-w-3xl text-center lg:mx-0 lg:max-w-none lg:text-left">
+              <p className="text-xs font-medium uppercase tracking-[0.35em] text-blue-800">
+                Dublin · Ireland
+              </p>
+              <h1 className="mt-5 break-words font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl">
+                Precision cuts.
+                <span className="block text-blue-700">Relaxed luxury.</span>
+              </h1>
+              <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
+                Trim Time is a modern European-style barbershop — sharp fades,
+                sculpted beards, and VIP packages. Euro pricing, 24-hour booking
+                clarity, and a chair experience that feels considered.
+              </p>
+              <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
+                <Link
+                  to="/book"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-900 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/25 transition hover:bg-blue-800"
+                >
+                  <Calendar className="h-4 w-4" strokeWidth={2} />
+                  Book an appointment
+                </Link>
+                <a
+                  href="#services"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-8 py-3.5 text-sm font-medium text-slate-800 shadow-sm transition hover:border-blue-300 hover:text-blue-900"
+                >
+                  View services
+                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                </a>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-xl lg:mx-0 lg:max-w-none">
+              <div className="relative aspect-[4/3] min-h-[200px] overflow-hidden rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-300/40 ring-1 ring-blue-100/80 sm:aspect-[16/11] sm:min-h-[260px] lg:aspect-[4/3] lg:min-h-[300px] xl:min-h-[340px]">
+                <img
+                  src={barbershopHeroMain}
+                  srcSet={barbershopHeroMainSrcSet}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  width={1920}
+                  height={1280}
+                  alt="Warm, refined barbershop interior with classic chairs"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-blue-950/55 via-slate-900/15 to-stone-100/10"
+                  aria-hidden
+                />
+                <p className="pointer-events-none absolute bottom-4 left-4 right-4 text-left text-xs font-medium uppercase tracking-[0.28em] text-stone-100 drop-shadow sm:bottom-5 sm:left-5 sm:right-5 sm:text-sm">
+                  Warm stone · Navy accents · European calm
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -180,13 +210,27 @@ export function Landing() {
               </li>
             </ul>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-stone-100 via-white to-blue-50/35 ring-1 ring-blue-100/75">
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-              <Sparkles className="h-10 w-10 text-blue-700/90" strokeWidth={1.25} />
-              <p className="mt-4 font-serif text-xl text-slate-900">
+          <div className="relative aspect-[4/3] min-h-[200px] overflow-hidden rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-200/50 ring-1 ring-blue-100/75 sm:min-h-[240px]">
+            <img
+              src={barbershopAbout}
+              srcSet={barbershopAboutSrcSet}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              width={1600}
+              height={1200}
+              alt="Barbershop workspace with tools and warm lighting"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-center"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-950/40 via-transparent to-stone-900/20"
+              aria-hidden
+            />
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-stone-950/75 to-transparent p-5 sm:p-6">
+              <p className="font-serif text-lg text-white sm:text-xl">
                 Trim Time
               </p>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-stone-200/95 sm:text-sm">
                 Warm stone · Navy accents · European calm
               </p>
             </div>

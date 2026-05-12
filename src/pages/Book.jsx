@@ -16,6 +16,10 @@ import {
 import { useShop } from '../context/useShop'
 import { BookingCalendar } from '../components/booking/BookingCalendar'
 import { apiUrl } from '../lib/api'
+import {
+  barbershopHeroMain,
+  barbershopHeroMainSrcSet,
+} from '../lib/brandImages'
 
 function formatEuro(n) {
   return new Intl.NumberFormat('en-IE', {
@@ -224,26 +228,52 @@ export function Book() {
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(30,58,138,0.08),transparent)]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_40%,rgba(148,163,184,0.06),transparent_50%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:py-28">
-          <p className="text-center text-xs font-medium uppercase tracking-[0.28em] text-blue-800">
-            Dublin · Ireland
-          </p>
-          <h1 className="mt-4 text-center font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl">
-            Trim Time
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-center text-base text-slate-600 sm:text-lg">
-            Premium cuts and beard work. Choose your barber, then a time that
-            fits — prices in euro, times in 24-hour format.
-          </p>
-          <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={scrollToFlow}
-              className="inline-flex items-center gap-2 rounded-full bg-blue-900 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/25 transition hover:bg-blue-800"
-            >
-              <Sparkles className="h-4 w-4" strokeWidth={2} />
-              Book now
-            </button>
+        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16 lg:py-20">
+          <div className="flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 xl:gap-14">
+            <div className="order-2 text-center lg:order-1 lg:text-left">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-blue-800">
+                Dublin · Ireland
+              </p>
+              <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl md:text-5xl lg:text-6xl">
+                Trim Time
+              </h1>
+              <p className="mx-auto mt-4 max-w-xl text-base text-slate-600 sm:text-lg lg:mx-0">
+                Premium cuts and beard work. Choose your barber, then a time that
+                fits — prices in euro, times in 24-hour format.
+              </p>
+              <p className="mx-auto mt-3 max-w-xl text-xs uppercase tracking-[0.22em] text-slate-500 sm:text-sm lg:mx-0">
+                Warm stone · Navy accents · European calm
+              </p>
+              <div className="mt-8 flex justify-center lg:justify-start">
+                <button
+                  type="button"
+                  onClick={scrollToFlow}
+                  className="inline-flex items-center gap-2 rounded-full bg-blue-900 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-900/25 transition hover:bg-blue-800"
+                >
+                  <Sparkles className="h-4 w-4" strokeWidth={2} />
+                  Book now
+                </button>
+              </div>
+            </div>
+            <div className="order-1 w-full lg:order-2">
+              <div className="relative mx-auto aspect-[16/10] max-h-[280px] min-h-[180px] w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-300/35 ring-1 ring-blue-100/80 sm:max-h-[340px] sm:min-h-[220px] lg:mx-0 lg:ml-auto lg:max-h-none lg:min-h-[260px] lg:max-w-none xl:min-h-[300px]">
+                <img
+                  src={barbershopHeroMain}
+                  srcSet={barbershopHeroMainSrcSet}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  width={1920}
+                  height={1280}
+                  alt="Refined barbershop interior"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover object-center"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-950/30 via-transparent to-stone-900/25"
+                  aria-hidden
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
