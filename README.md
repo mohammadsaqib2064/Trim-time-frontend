@@ -105,6 +105,14 @@ UI: `http://localhost:5173`. API (when the sibling server is running): `http://l
 
 Configure the API with `server/.env` as described in the backend README (`MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN=http://localhost:5173`).
 
+## Demo accounts
+
+Staff login is `/login`. The API seeds this user on first MongoDB connect if `admin` is missing (same password in `SKIP_MONGO` memory mode). It is a default bootstrap credential — change it before any real use. It is not a public marketing demo.
+
+| Username | Password | Role | Note |
+| --- | --- | --- | --- |
+| `admin` | `admin123` | staff | Hardcoded default seed in the backend. Disposable; replace after first run. |
+
 ## Build
 
 ```bash
